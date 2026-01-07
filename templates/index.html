@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор разминочных комплексов для фехтовальщиков</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+            font-size: 15px;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            padding: 8px 15px;
+            background: #f5f5f5;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .checkbox-label:hover {
+            background: #e8e8e8;
+        }
+
+        .checkbox-label input {
+            margin-right: 8px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .info-box h3 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏆 Генератор индивидуальных разминочных комплексов</h1>
+            <p>Система создаёт персонализированную разминку на основе ваших данных</p>
+        </div>
+
+        <div class="info-box">
+            <h3>ℹ️ О системе</h3>
+            <p>Система использует научные данные об оксигенации мышц и пульсе для подбора наиболее эффективных упражнений.
+               Основано на исследовании Хвалынского Матвея.</p>
+        </div>
+
+        <form id="athleteForm">
+            <!-- Основные данные -->
+            <div class="form-group">
+                <label for="weapon">1. Ваш вид оружия</label>
+                <select id="weapon" name="weapon" required>
+                    <option value="">Выберите оружие</option>
+                    <option value="foil">Рапира</option>
+                    <option value="sabre">Сабля</option>
+                    <option value="epee">Шпага</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="skill_level">2. Уровень подготовки</label>
+                <select id="skill_level" name="skill_level" required>
+                    <option value="">Выберите уровень</option>
+                    <option value="beginner">Начинающий (1-2 года)</option>
+                    <option value="intermediate">Средний (3-5 лет)</option>
+                    <option value="advanced">Продвинутый (5+ лет)</option>
+                    <option value="elite">Элитный (КМС, МС)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="session_type">3. Цель сессии</label>
+                <select id="session_type" name="session_type" required>
+                    <option value="">Выберите цель</option>
+                    <option value="competition">Подготовка к соревнованиям</option>
+                    <option value="training">Обычная тренировка</option>
+                    <option value="recovery">Восстановительная тренировка</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="available_time">4. Время на разминку (минут)</label>
+                <input type="number" id="available_time" name="available_time"
+                       min="5" max="30" value="15" required>
+            </div>
+
+            <!-- Травмы -->
+            <div class="form-group">
+                <label>5. Имеющиеся травмы (если есть)</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="injuries" value="knee_injury">
+                        Травма колена
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="injuries" value="ankle_injury">
+                        Травма голеностопа
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="injuries" value="shoulder_injury">
+                        Травма плеча
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="injuries" value="recovery_period">
+                        Восстановительный период
+                    </label>
+                </div>
+            </div>
+
+            <!-- Кнопка отправки -->
+            <button type="submit" class="btn">Сгенерировать разминочный комплекс</button>
+        </form>
+
+        <!-- Индикатор загрузки -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Генерируем индивидуальный комплекс на основе ваших данных...</p>
+        </div>
+
+        <!-- Результат будет здесь -->
+        <div id="result" style="display: none;"></div>
+    </div>
+
+    <script>
+        document.getElementById('athleteForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Показываем индикатор загрузки
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+
+            // Собираем данные формы
+            const formData = new FormData(this);
+            const injuries = [];
+            document.querySelectorAll('input[name="injuries"]:checked').forEach(checkbox => {
+                injuries.push(checkbox.value);
+            });
+
+            const athleteProfile = {
+                weapon: formData.get('weapon'),
+                skill_level: formData.get('skill_level'),
+                session_type: formData.get('session_type'),
+                available_time: parseInt(formData.get('available_time')),
+                injuries: injuries
+            };
+
+            try {
+                // Отправляем данные на сервер
+                const response = await fetch('/api/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(athleteProfile)
+                });
+
+                const result = await response.json();
+
+                // Скрываем индикатор загрузки
+                document.getElementById('loading').style.display = 'none';
+
+                // Показываем результат
+                if (result.status === 'success') {
+                    displayResult(result);
+                } else {
+                    alert('Ошибка: ' + result.message);
+                }
+
+            } catch (error) {
+                document.getElementById('loading').style.display = 'none';
+                alert('Ошибка соединения с сервером');
+                console.error(error);
+            }
+        });
+
+        function displayResult(data) {
+            const resultDiv = document.getElementById('result');
+
+            let html = `
+                <div style="margin-top: 40px; padding-top: 30px; border-top: 2px solid #eee;">
+                    <h2 style="color: #333; margin-bottom: 20px;">✅ Ваш индивидуальный комплекс готов!</h2>
+
+                    <div style="background: #f8f9ff; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="color: #444; margin-bottom: 10px;">📋 Профиль спортсмена</h3>
+                        <p><strong>Оружие:</strong> ${getWeaponName(data.athlete_profile.weapon)}</p>
+                        <p><strong>Уровень:</strong> ${getLevelName(data.athlete_profile.skill_level)}</p>
+                        <p><strong>Цель:</strong> ${getSessionName(data.athlete_profile.session_type)}</p>
+                        <p><strong>Время:</strong> ${data.athlete_profile.available_time} минут</p>
+                    </div>
+
+                    <h3 style="color: #444; margin: 30px 0 15px;">🏃‍♂️ Разминочный комплекс</h3>
+            `;
+
+            data.warmup_complex.exercises.forEach((exercise, index) => {
+                html += `
+                    <div style="background: white; border: 1px solid #e0e0e0; border-radius: 8px;
+                              padding: 15px; margin-bottom: 15px;">
+                        <h4 style="color: #333; margin-bottom: 8px;">
+                            ${index + 1}. ${exercise.name} (${exercise.duration} мин)
+                        </h4>
+                        <p style="color: #555; margin-bottom: 8px;">${exercise.description}</p>
+                        <small style="color: #777;">На основе исследования оксигенации мышц</small>
+                    </div>
+                `;
+            });
+
+            html += `
+                    <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; margin-top: 30px;">
+                        <h3 style="color: #2e7d32; margin-bottom: 10px;">💡 Рекомендации</h3>
+                        <p>• Выполняйте упражнения в указанной последовательности</p>
+                        <p>• Следите за техникой выполнения</p>
+                        <p>• Контролируйте пульс во время разминки</p>
+                        <p>• При возникновении боли прекратите упражнение</p>
+                    </div>
+
+                    <button onclick="window.location.reload()"
+                            style="margin-top: 30px; padding: 12px 30px;
+                                   background: #667eea; color: white;
+                                   border: none; border-radius: 6px;
+                                   cursor: pointer; font-size: 16px;">
+                        Создать новый комплекс
+                    </button>
+                </div>
+            `;
+
+            resultDiv.innerHTML = html;
+            resultDiv.style.display = 'block';
+
+            // Прокручиваем к результату
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function getWeaponName(weapon) {
+            const weapons = {
+                'foil': 'Рапира',
+                'sabre': 'Сабля',
+                'epee': 'Шпага'
+            };
+            return weapons[weapon] || weapon;
+        }
+
+        function getLevelName(level) {
+            const levels = {
+                'beginner': 'Начинающий',
+                'intermediate': 'Средний',
+                'advanced': 'Продвинутый',
+                'elite': 'Элитный'
+            };
+            return levels[level] || level;
+        }
+
+        function getSessionName(session) {
+            const sessions = {
+                'competition': 'Подготовка к соревнованиям',
+                'training': 'Обычная тренировка',
+                'recovery': 'Восстановительная тренировка'
+            };
+            return sessions[session] || session;
+        }
+    </script>
+</body>
+</html>
