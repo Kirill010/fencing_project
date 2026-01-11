@@ -1,6 +1,3 @@
-# Flask веб-приложение для генерации персонализированных разминочных комплексов
-# для фехтовальщиков на основе исследования оксигенации мышц и пульса.
-
 from flask import Flask, render_template, request, jsonify
 from main import WarmupGenerator
 import json
