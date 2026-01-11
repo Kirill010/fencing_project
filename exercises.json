@@ -15,7 +15,8 @@
       "contraindications": ["hip_injury", "recovery_period"],
       "skill_level": ["intermediate", "advanced", "elite"],
       "intensity": "high",
-      "priority": 1
+      "priority": 1,
+      "session_type_suitable": ["competition", "training"]
     },
     {
       "id": 2,
@@ -32,7 +33,8 @@
       "contraindications": ["knee_injury", "ankle_injury", "recovery_period"],
       "skill_level": ["beginner", "intermediate"],
       "intensity": "medium",
-      "priority": 2
+      "priority": 2,
+      "session_type_suitable": ["competition", "training", "recovery"]
     },
     {
       "id": 3,
@@ -49,7 +51,8 @@
       "contraindications": ["ankle_injury", "achilles_injury", "knee_injury"],
       "skill_level": ["intermediate", "advanced"],
       "intensity": "medium",
-      "priority": 3
+      "priority": 3,
+      "session_type_suitable": ["competition", "training"]
     },
     {
       "id": 4,
@@ -66,7 +69,8 @@
       "contraindications": ["knee_injury", "ankle_injury", "beginner_level", "tendon_issues"],
       "skill_level": ["advanced", "elite"],
       "intensity": "high",
-      "priority": 4
+      "priority": 4,
+      "session_type_suitable": ["competition", "training"]
     },
     {
       "id": 5,
@@ -83,7 +87,8 @@
       "contraindications": ["foot_injury", "plantar_fasciitis"],
       "skill_level": ["beginner", "intermediate", "advanced", "elite"],
       "intensity": "low",
-      "priority": 1
+      "priority": 1,
+      "session_type_suitable": ["competition", "training", "recovery"]
     },
     {
       "id": 6,
@@ -100,7 +105,8 @@
       "contraindications": ["fatigue", "pain_syndrome"],
       "skill_level": ["intermediate", "advanced", "elite"],
       "intensity": "high",
-      "priority": 1
+      "priority": 1,
+      "session_type_suitable": ["competition", "training"]
     },
     {
       "id": 7,
@@ -117,7 +123,8 @@
       "contraindications": ["shoulder_injury", "wrist_injury"],
       "skill_level": ["beginner", "intermediate", "advanced", "elite"],
       "intensity": "medium",
-      "priority": 2
+      "priority": 2,
+      "session_type_suitable": ["competition", "training", "recovery"]
     },
     {
       "id": 8,
@@ -134,7 +141,8 @@
       "contraindications": ["shoulder_injury", "elbow_injury"],
       "skill_level": ["beginner", "intermediate", "advanced", "elite"],
       "intensity": "medium",
-      "priority": 3
+      "priority": 3,
+      "session_type_suitable": ["competition", "training", "recovery"]
     },
     {
       "id": 9,
@@ -151,7 +159,8 @@
       "contraindications": [],
       "skill_level": ["beginner", "intermediate"],
       "intensity": "low",
-      "priority": 4
+      "priority": 4,
+      "session_type_suitable": ["competition", "training", "recovery"]
     },
     {
       "id": 10,
@@ -168,7 +177,8 @@
       "contraindications": ["knee_injury", "hip_injury"],
       "skill_level": ["beginner", "intermediate", "advanced", "elite"],
       "intensity": "low",
-      "priority": 2
+      "priority": 2,
+      "session_type_suitable": ["competition", "training", "recovery"]
     }
   ]
 }

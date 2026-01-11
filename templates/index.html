@@ -19,7 +19,7 @@
         }
 
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
             background: white;
             border-radius: 15px;
@@ -35,12 +35,45 @@
         .header h1 {
             color: #333;
             margin-bottom: 10px;
-            font-size: 28px;
+            font-size: 32px;
         }
 
         .header p {
             color: #666;
             font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .info-box h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .info-box p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h2 {
+            color: #444;
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
         }
 
         .form-group {
@@ -55,13 +88,25 @@
             font-size: 15px;
         }
 
-        select, input[type="number"] {
+        .form-group label .required {
+            color: #e74c3c;
+        }
+
+        .form-group small {
+            display: block;
+            color: #777;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        select, input[type="number"], input[type="text"] {
             width: 100%;
             padding: 12px 15px;
             border: 2px solid #e0e0e0;
             border-radius: 8px;
             font-size: 16px;
             transition: border-color 0.3s;
+            font-family: inherit;
         }
 
         select:focus, input:focus {
@@ -79,25 +124,36 @@
         .checkbox-label {
             display: flex;
             align-items: center;
-            padding: 8px 15px;
+            padding: 10px 15px;
             background: #f5f5f5;
             border-radius: 6px;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s;
+            border: 2px solid transparent;
         }
 
         .checkbox-label:hover {
             background: #e8e8e8;
         }
 
-        .checkbox-label input {
+        .checkbox-label input[type="checkbox"]:checked + span {
+            font-weight: 600;
+        }
+
+        .checkbox-label input[type="checkbox"] {
             margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox-label:has(input:checked) {
+            background: #e3f2fd;
+            border-color: #667eea;
         }
 
         .btn {
             display: block;
             width: 100%;
-            padding: 15px;
+            padding: 18px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
@@ -106,6 +162,7 @@
             font-weight: 600;
             cursor: pointer;
             transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 30px;
         }
 
         .btn:hover {
@@ -113,43 +170,240 @@
             box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
         }
 
-        .info-box {
-            background: #f0f7ff;
-            border-left: 4px solid #667eea;
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 0 8px 8px 0;
-        }
-
-        .info-box h3 {
-            color: #333;
-            margin-bottom: 8px;
-        }
-
-        .info-box p {
-            color: #555;
-            font-size: 14px;
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
         }
 
         .loading {
             display: none;
             text-align: center;
-            padding: 20px;
+            padding: 40px 20px;
         }
 
         .spinner {
             border: 4px solid #f3f3f3;
             border-top: 4px solid #667eea;
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
+            width: 50px;
+            height: 50px;
             animation: spin 1s linear infinite;
-            margin: 0 auto 15px;
+            margin: 0 auto 20px;
         }
 
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
+        }
+
+        .result-container {
+            display: none;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .result-header h2 {
+            color: #2ecc71;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .profile-box {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .profile-box h3 {
+            color: #444;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .profile-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .profile-info p {
+            color: #555;
+            margin: 5px 0;
+        }
+
+        .profile-info strong {
+            color: #333;
+        }
+
+        .exercises-list {
+            margin-bottom: 30px;
+        }
+
+        .exercises-list h3 {
+            color: #444;
+            margin: 30px 0 15px;
+            font-size: 20px;
+        }
+
+        .exercise-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: box-shadow 0.3s;
+        }
+
+        .exercise-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .exercise-header h4 {
+            color: #333;
+            font-size: 18px;
+        }
+
+        .exercise-duration {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .exercise-description {
+            color: #555;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .exercise-technique {
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border-left: 3px solid #667eea;
+        }
+
+        .exercise-technique strong {
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .exercise-technique p {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .exercise-meta {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .meta-badge {
+            background: #e8e8e8;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            color: #555;
+        }
+
+        .meta-badge.effectiveness {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .recommendations-box {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .recommendations-box h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .recommendations-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .recommendations-box li {
+            color: #2e7d32;
+            margin: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .recommendations-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .statistics-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .statistics-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .statistics-box p {
+            color: #856404;
+            margin: 5px 0;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #c33;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .profile-info {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -157,98 +411,188 @@
     <div class="container">
         <div class="header">
             <h1>🏆 Генератор индивидуальных разминочных комплексов</h1>
-            <p>Система создаёт персонализированную разминку на основе ваших данных</p>
+            <p>Система создаёт персонализированную разминку на основе научных данных<br>
+               об оксигенации мышц и пульсе для фехтовальщиков</p>
         </div>
 
         <div class="info-box">
             <h3>ℹ️ О системе</h3>
-            <p>Система использует научные данные об оксигенации мышц и пульсе для подбора наиболее эффективных упражнений.
-               Основано на исследовании Хвалынского Матвея.</p>
+            <p>Система использует результаты исследования взаимосвязи между эффективностью разминки, 
+               показателями оксигенации мышц (SpO2) и пульса у фехтовальщиков. 
+               Алгоритм анализирует ваши индивидуальные особенности и подбирает наиболее эффективные 
+               упражнения из базы данных, исключая неподходящие и ранжируя по эффективности.</p>
         </div>
 
         <form id="athleteForm">
             <!-- Основные данные -->
-            <div class="form-group">
-                <label for="weapon">1. Ваш вид оружия</label>
-                <select id="weapon" name="weapon" required>
-                    <option value="">Выберите оружие</option>
-                    <option value="foil">Рапира</option>
-                    <option value="sabre">Сабля</option>
-                    <option value="epee">Шпага</option>
-                </select>
+            <div class="form-section">
+                <h2>1. Основная информация</h2>
+                
+                <div class="form-group">
+                    <label for="weapon">Вид оружия <span class="required">*</span></label>
+                    <select id="weapon" name="weapon" required>
+                        <option value="">Выберите оружие</option>
+                        <option value="foil">Рапира</option>
+                        <option value="sabre">Сабля</option>
+                        <option value="epee">Шпага</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="skill_level">Уровень подготовки <span class="required">*</span></label>
+                    <select id="skill_level" name="skill_level" required>
+                        <option value="">Выберите уровень</option>
+                        <option value="beginner">Начинающий (1-2 года занятий)</option>
+                        <option value="intermediate">Средний (3-5 лет занятий)</option>
+                        <option value="advanced">Продвинутый (5+ лет занятий)</option>
+                        <option value="elite">Элитный (КМС, МС, МСМК)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="session_type">Цель сессии <span class="required">*</span></label>
+                    <select id="session_type" name="session_type" required>
+                        <option value="">Выберите цель</option>
+                        <option value="competition">Подготовка к соревнованиям</option>
+                        <option value="training">Обычная тренировка</option>
+                        <option value="recovery">Восстановительная тренировка</option>
+                    </select>
+                    <small>Тип сессии влияет на интенсивность подбираемых упражнений</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="available_time">Время на разминку (минут) <span class="required">*</span></label>
+                    <input type="number" id="available_time" name="available_time"
+                           min="5" max="30" value="15" required>
+                    <small>Рекомендуется 15-20 минут для полноценной разминки</small>
+                </div>
             </div>
 
-            <div class="form-group">
-                <label for="skill_level">2. Уровень подготовки</label>
-                <select id="skill_level" name="skill_level" required>
-                    <option value="">Выберите уровень</option>
-                    <option value="beginner">Начинающий (1-2 года)</option>
-                    <option value="intermediate">Средний (3-5 лет)</option>
-                    <option value="advanced">Продвинутый (5+ лет)</option>
-                    <option value="elite">Элитный (КМС, МС)</option>
-                </select>
+            <!-- Физические параметры (опционально) -->
+            <div class="form-section">
+                <h2>2. Физические параметры (опционально)</h2>
+                
+                <div class="form-group">
+                    <label for="age">Возраст</label>
+                    <input type="number" id="age" name="age" min="8" max="80">
+                </div>
+
+                <div class="form-group">
+                    <label for="height">Рост (см)</label>
+                    <input type="number" id="height" name="height" min="100" max="220">
+                </div>
+
+                <div class="form-group">
+                    <label for="weight">Вес (кг)</label>
+                    <input type="number" id="weight" name="weight" min="20" max="150" step="0.1">
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Пол</label>
+                    <select id="gender" name="gender">
+                        <option value="">Не указано</option>
+                        <option value="male">Мужской</option>
+                        <option value="female">Женский</option>
+                    </select>
+                </div>
             </div>
 
-            <div class="form-group">
-                <label for="session_type">3. Цель сессии</label>
-                <select id="session_type" name="session_type" required>
-                    <option value="">Выберите цель</option>
-                    <option value="competition">Подготовка к соревнованиям</option>
-                    <option value="training">Обычная тренировка</option>
-                    <option value="recovery">Восстановительная тренировка</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="available_time">4. Время на разминку (минут)</label>
-                <input type="number" id="available_time" name="available_time"
-                       min="5" max="30" value="15" required>
-            </div>
-
-            <!-- Травмы -->
-            <div class="form-group">
-                <label>5. Имеющиеся травмы (если есть)</label>
-                <div class="checkbox-group">
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="injuries" value="knee_injury">
-                        Травма колена
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="injuries" value="ankle_injury">
-                        Травма голеностопа
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="injuries" value="shoulder_injury">
-                        Травма плеча
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="injuries" value="recovery_period">
-                        Восстановительный период
-                    </label>
+            <!-- Травмы и ограничения -->
+            <div class="form-section">
+                <h2>3. Травмы и ограничения</h2>
+                
+                <div class="form-group">
+                    <label>Имеющиеся травмы (отметьте все подходящие)</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="injuries" value="knee_injury">
+                            <span>Травма колена</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="injuries" value="ankle_injury">
+                            <span>Травма голеностопа</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="injuries" value="shoulder_injury">
+                            <span>Травма плеча</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="injuries" value="elbow_injury">
+                            <span>Травма локтя</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="injuries" value="wrist_injury">
+                            <span>Травма запястья</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="injuries" value="hip_injury">
+                            <span>Травма тазобедренного сустава</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="injuries" value="foot_injury">
+                            <span>Травма стопы</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="injuries" value="achilles_injury">
+                            <span>Травма ахиллова сухожилия</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="injuries" value="recovery_period">
+                            <span>Восстановительный период</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="injuries" value="fatigue">
+                            <span>Усталость</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="injuries" value="pain_syndrome">
+                            <span>Болевой синдром</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="injuries" value="tendon_issues">
+                            <span>Проблемы с сухожилиями</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="injuries" value="plantar_fasciitis">
+                            <span>Подошвенный фасциит</span>
+                        </label>
+                    </div>
+                    <small>Система автоматически исключит упражнения, противопоказанные при ваших травмах</small>
                 </div>
             </div>
 
             <!-- Кнопка отправки -->
-            <button type="submit" class="btn">Сгенерировать разминочный комплекс</button>
+            <button type="submit" class="btn" id="submitBtn">
+                Сгенерировать разминочный комплекс
+            </button>
         </form>
 
         <!-- Индикатор загрузки -->
         <div class="loading" id="loading">
             <div class="spinner"></div>
-            <p>Генерируем индивидуальный комплекс на основе ваших данных...</p>
+            <p>Анализируем ваши данные и генерируем индивидуальный комплекс...</p>
+            <p style="color: #666; font-size: 14px; margin-top: 10px;">
+                Это может занять несколько секунд
+            </p>
         </div>
 
-        <!-- Результат будет здесь -->
-        <div id="result" style="display: none;"></div>
+        <!-- Результат -->
+        <div class="result-container" id="result"></div>
     </div>
 
     <script>
-        document.getElementById('athleteForm').addEventListener('submit', async function(e) {
+        const form = document.getElementById('athleteForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const loading = document.getElementById('loading');
+        const result = document.getElementById('result');
+
+        form.addEventListener('submit', async function(e) {
             e.preventDefault();
 
             // Показываем индикатор загрузки
-            document.getElementById('loading').style.display = 'block';
-            document.getElementById('result').style.display = 'none';
+            loading.style.display = 'block';
+            result.style.display = 'none';
+            submitBtn.disabled = true;
 
             // Собираем данные формы
             const formData = new FormData(this);
@@ -262,7 +606,11 @@
                 skill_level: formData.get('skill_level'),
                 session_type: formData.get('session_type'),
                 available_time: parseInt(formData.get('available_time')),
-                injuries: injuries
+                injuries: injuries,
+                age: formData.get('age') ? parseInt(formData.get('age')) : null,
+                height: formData.get('height') ? parseInt(formData.get('height')) : null,
+                weight: formData.get('weight') ? parseFloat(formData.get('weight')) : null,
+                gender: formData.get('gender') || null
             };
 
             try {
@@ -275,80 +623,136 @@
                     body: JSON.stringify(athleteProfile)
                 });
 
-                const result = await response.json();
+                const data = await response.json();
 
                 // Скрываем индикатор загрузки
-                document.getElementById('loading').style.display = 'none';
+                loading.style.display = 'none';
+                submitBtn.disabled = false;
 
-                // Показываем результат
-                if (result.status === 'success') {
-                    displayResult(result);
+                // Показываем результат или ошибку
+                if (data.status === 'success' || data.status === 'warning') {
+                    displayResult(data);
                 } else {
-                    alert('Ошибка: ' + result.message);
+                    showError(data.message || 'Произошла ошибка при генерации комплекса');
                 }
 
             } catch (error) {
-                document.getElementById('loading').style.display = 'none';
-                alert('Ошибка соединения с сервером');
+                loading.style.display = 'none';
+                submitBtn.disabled = false;
+                showError('Ошибка соединения с сервером. Проверьте, что сервер запущен.');
                 console.error(error);
             }
         });
 
         function displayResult(data) {
-            const resultDiv = document.getElementById('result');
+            const complex = data.warmup_complex;
+            const profile = data.athlete_profile;
+            const stats = complex.statistics;
 
             let html = `
-                <div style="margin-top: 40px; padding-top: 30px; border-top: 2px solid #eee;">
-                    <h2 style="color: #333; margin-bottom: 20px;">✅ Ваш индивидуальный комплекс готов!</h2>
+                <div class="result-header">
+                    <h2>✅ Ваш индивидуальный комплекс готов!</h2>
+                </div>
 
-                    <div style="background: #f8f9ff; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
-                        <h3 style="color: #444; margin-bottom: 10px;">📋 Профиль спортсмена</h3>
-                        <p><strong>Оружие:</strong> ${getWeaponName(data.athlete_profile.weapon)}</p>
-                        <p><strong>Уровень:</strong> ${getLevelName(data.athlete_profile.skill_level)}</p>
-                        <p><strong>Цель:</strong> ${getSessionName(data.athlete_profile.session_type)}</p>
-                        <p><strong>Время:</strong> ${data.athlete_profile.available_time} минут</p>
+                <div class="profile-box">
+                    <h3>📋 Профиль спортсмена</h3>
+                    <div class="profile-info">
+                        <p><strong>Оружие:</strong> ${getWeaponName(profile.weapon)}</p>
+                        <p><strong>Уровень:</strong> ${getLevelName(profile.skill_level)}</p>
+                        <p><strong>Цель:</strong> ${getSessionName(profile.session_type)}</p>
+                        <p><strong>Время:</strong> ${complex.total_duration} минут</p>
+                        ${profile.injuries && profile.injuries.length > 0 ? 
+                            `<p><strong>Ограничения:</strong> ${profile.injuries.length} ${profile.injuries.length === 1 ? 'травма' : 'травм'}</p>` : 
+                            '<p><strong>Ограничения:</strong> Нет</p>'}
                     </div>
+                </div>
 
-                    <h3 style="color: #444; margin: 30px 0 15px;">🏃‍♂️ Разминочный комплекс</h3>
+                ${stats.total_exercises > 0 ? `
+                <div class="statistics-box">
+                    <h4>📊 Статистика комплекса</h4>
+                    <p><strong>Упражнений:</strong> ${stats.total_exercises}</p>
+                    <p><strong>Средняя эффективность:</strong> ${stats.avg_effectiveness}/10</p>
+                    <p><strong>Категории:</strong> ${stats.categories_included.join(', ')}</p>
+                </div>
+                ` : ''}
+
+                <div class="exercises-list">
+                    <h3>🏃‍♂️ Разминочный комплекс</h3>
             `;
 
-            data.warmup_complex.exercises.forEach((exercise, index) => {
+            if (complex.exercises.length === 0) {
                 html += `
-                    <div style="background: white; border: 1px solid #e0e0e0; border-radius: 8px;
-                              padding: 15px; margin-bottom: 15px;">
-                        <h4 style="color: #333; margin-bottom: 8px;">
-                            ${index + 1}. ${exercise.name} (${exercise.duration} мин)
-                        </h4>
-                        <p style="color: #555; margin-bottom: 8px;">${exercise.description}</p>
-                        <small style="color: #777;">На основе исследования оксигенации мышц</small>
+                    <div class="error-message">
+                        <p>⚠️ Не удалось подобрать подходящий комплекс на основе ваших данных.</p>
+                        <p>Рекомендуется консультация с тренером для составления индивидуальной разминки.</p>
                     </div>
                 `;
-            });
+            } else {
+                complex.exercises.forEach((exercise, index) => {
+                    html += `
+                        <div class="exercise-card">
+                            <div class="exercise-header">
+                                <h4>${index + 1}. ${exercise.name}</h4>
+                                <span class="exercise-duration">${exercise.duration} мин</span>
+                            </div>
+                            <div class="exercise-description">${exercise.description}</div>
+                            <div class="exercise-technique">
+                                <strong>Техника выполнения:</strong>
+                                <p>${exercise.technique}</p>
+                            </div>
+                            <div class="exercise-meta">
+                                <span class="meta-badge effectiveness">
+                                    Эффективность: ${exercise.effectiveness_score}/10
+                                </span>
+                                <span class="meta-badge">${getCategoryName(exercise.category)}</span>
+                                <span class="meta-badge">${getIntensityName(exercise.intensity)}</span>
+                            </div>
+                            ${exercise.reason_selected ? `
+                                <p style="margin-top: 10px; color: #666; font-size: 13px;">
+                                    <em>Почему выбрано: ${exercise.reason_selected}</em>
+                                </p>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            }
+
+            html += `</div>`;
+
+            if (complex.recommendations && complex.recommendations.length > 0) {
+                html += `
+                    <div class="recommendations-box">
+                        <h3>💡 Рекомендации</h3>
+                        <ul>
+                `;
+                complex.recommendations.forEach(rec => {
+                    html += `<li>${rec}</li>`;
+                });
+                html += `
+                        </ul>
+                    </div>
+                `;
+            }
 
             html += `
-                    <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; margin-top: 30px;">
-                        <h3 style="color: #2e7d32; margin-bottom: 10px;">💡 Рекомендации</h3>
-                        <p>• Выполняйте упражнения в указанной последовательности</p>
-                        <p>• Следите за техникой выполнения</p>
-                        <p>• Контролируйте пульс во время разминки</p>
-                        <p>• При возникновении боли прекратите упражнение</p>
-                    </div>
-
-                    <button onclick="window.location.reload()"
-                            style="margin-top: 30px; padding: 12px 30px;
-                                   background: #667eea; color: white;
-                                   border: none; border-radius: 6px;
-                                   cursor: pointer; font-size: 16px;">
-                        Создать новый комплекс
-                    </button>
-                </div>
+                <button onclick="window.location.reload()" class="btn" style="margin-top: 30px;">
+                    Создать новый комплекс
+                </button>
             `;
 
-            resultDiv.innerHTML = html;
-            resultDiv.style.display = 'block';
+            result.innerHTML = html;
+            result.style.display = 'block';
+            result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
 
-            // Прокручиваем к результату
-            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        function showError(message) {
+            result.innerHTML = `
+                <div class="error-message">
+                    <p><strong>Ошибка:</strong> ${message}</p>
+                </div>
+            `;
+            result.style.display = 'block';
+            result.scrollIntoView({ behavior: 'smooth' });
         }
 
         function getWeaponName(weapon) {
@@ -377,6 +781,25 @@
                 'recovery': 'Восстановительная тренировка'
             };
             return sessions[session] || session;
+        }
+
+        function getCategoryName(category) {
+            const categories = {
+                'anaerobic': 'Анаэробная активация',
+                'special': 'Специальная подготовка',
+                'stretching': 'Растяжка',
+                'psycho_preparation': 'Психофизическая подготовка'
+            };
+            return categories[category] || category;
+        }
+
+        function getIntensityName(intensity) {
+            const intensities = {
+                'low': 'Низкая интенсивность',
+                'medium': 'Средняя интенсивность',
+                'high': 'Высокая интенсивность'
+            };
+            return intensities[intensity] || intensity;
         }
     </script>
 </body>
